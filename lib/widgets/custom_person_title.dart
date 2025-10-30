@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:primeiro_projeto_flutter/models/pessoa.dart';
+import 'package:primeiro_projeto_flutter/widgets/custom_tile.dart';
+import 'package:primeiro_projeto_flutter/widgets/pessoa_dialog.dart';
+
+class CustomPersonTile extends StatelessWidget {
+
+  final Pessoa pessoa;
+  
+  const CustomPersonTile({
+    super.key, 
+    required this.pessoa,
+   
+    });
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomTile(
+      onTap: () {
+        showDialog(
+          barrierDismissible: false,
+          context: context, 
+          builder: (context) {
+            return PessoaDialog(
+              pessoa: pessoa,
+            );
+          },
+        );
+      },
+      
+      color: Colors.lightBlue,
+      leading: Text("Id: ${pessoa.id}",),
+      title: Text(pessoa.nome, 
+      style: TextStyle(
+        fontSize: 17, 
+        fontWeight: FontWeight.bold
+         )
+        ),
+      subTitle: Text("Peso: ${pessoa.peso.toStringAsFixed(1)} Kg",),
+      trailing: Text("Altura: ${pessoa.altura} cm"),
+    );
+  }
+}
+
